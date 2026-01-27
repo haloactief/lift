@@ -1,13 +1,13 @@
-package com.haloactief.lift;
+package com.haloactief.blocks;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
-public class ModBlock extends Block {
+public class LiftBlock extends Block {
 	
-	public ModBlock(Material material) {
+	public LiftBlock(Material material) {
 		super(material);
 	}
 	
@@ -18,7 +18,7 @@ public class ModBlock extends Block {
 		
 		for (int i = y + 1; i < world.getHeight(); i++) {
 			Block block = world.getBlock(x, i, z);
-			if (block instanceof ModBlock) {
+			if (block instanceof LiftBlock) {
 				player.setPositionAndUpdate(x + 0.5, i + 1, z + 0.5);
 				break;
 			}
@@ -35,7 +35,7 @@ public class ModBlock extends Block {
 		
 		for (int i = y - 1; i != -1; i--) {
 			Block block = world.getBlock(x, i, z);
-			if (block instanceof ModBlock) {
+			if (block instanceof LiftBlock) {
 				player.setPositionAndUpdate(x + 0.5, i + 1, z + 0.5);
 				break;
 			}

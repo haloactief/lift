@@ -1,4 +1,6 @@
-package com.haloactief.lift;
+package com.haloactief.main;
+
+import com.haloactief.blocks.LiftBlock;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -19,8 +21,8 @@ public class ModEventHandler {
 			int z = MathHelper.floor_double(e.posZ);
 			Block b = e.worldObj.getBlock(x, y, z);
 			
-			if (b instanceof ModBlock) {
-				((ModBlock) b).onPlayerJump(e.worldObj, x, y, z, (EntityPlayer) e);
+			if (b instanceof LiftBlock) {
+				((LiftBlock) b).onPlayerJump(e.worldObj, x, y, z, (EntityPlayer) e);
 			}
 		}
 	}
@@ -28,7 +30,6 @@ public class ModEventHandler {
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		EntityPlayer player = event.player;
-		boolean isSneaking = player.isSneaking();
 		
 		if(event.phase == TickEvent.Phase.START) {
 			int x = MathHelper.floor_double(player.posX);
@@ -36,9 +37,9 @@ public class ModEventHandler {
 			int z = MathHelper.floor_double(player.posZ);
 			Block b = player.worldObj.getBlock(x, y, z);
 			
-			if (b instanceof ModBlock) {
+			if (b instanceof LiftBlock) {
 				if (player.isSneaking() && player.ticksExisted % 5 == 0) {
-					((ModBlock) b).onPlayerSneak(player.worldObj, x, y, z, player);
+					((LiftBlock) b).onPlayerSneak(player.worldObj, x, y, z, player);
 				}
 			}
 		}
