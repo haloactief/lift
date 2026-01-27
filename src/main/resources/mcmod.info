@@ -1,0 +1,16 @@
+[
+{
+  "modid": "lift",
+  "name": "Lift",
+  "description": "I hate myself and Eclipse",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["haloactief"],
+  "credits": "AMERICA",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
