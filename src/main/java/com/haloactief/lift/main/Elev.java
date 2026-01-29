@@ -30,7 +30,7 @@ public class Elev {
 	public static ItemStack hbm_microchip;
 	
 	public static void initBlock() {
-		lift_block = new LiftBlock(Material.rock).setBlockName("lift_block").setCreativeTab(CreativeTabs.tabBlock).setBlockTextureName(RefStrings.MODID + ":lift").setHardness(1.0f);
+		lift_block = new LiftBlock(Material.rock).setBlockName("lift_block").setCreativeTab(CreativeTabs.tabBlock).setBlockTextureName(RefStrings.MODID + ":lift");
 	}
 	
 	public static void registerBlock() {
