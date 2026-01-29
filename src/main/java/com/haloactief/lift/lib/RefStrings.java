@@ -1,4 +1,4 @@
-package com.haloactief.lib;
+package com.haloactief.lift.lib;
 
 public class RefStrings {
 	public static final String NAME = "Lift";

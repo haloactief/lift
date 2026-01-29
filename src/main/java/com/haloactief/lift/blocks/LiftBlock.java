@@ -1,4 +1,4 @@
-package com.haloactief.blocks;
+package com.haloactief.lift.blocks;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;

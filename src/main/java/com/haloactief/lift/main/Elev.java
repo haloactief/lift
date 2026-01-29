@@ -1,7 +1,7 @@
-package com.haloactief.main;
+package com.haloactief.lift.main;
 
-import com.haloactief.blocks.LiftBlock;
-import com.haloactief.lib.RefStrings;
+import com.haloactief.lift.blocks.LiftBlock;
+import com.haloactief.lift.lib.RefStrings;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
