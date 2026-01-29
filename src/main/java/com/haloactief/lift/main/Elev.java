@@ -4,6 +4,7 @@ import com.haloactief.lift.blocks.LiftBlock;
 import com.haloactief.lift.lib.RefStrings;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -14,13 +15,19 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 
-@Mod(name = RefStrings.MODID, modid = RefStrings.MODID, version = RefStrings.VERSION)
+@Mod(name = RefStrings.MODID, modid = RefStrings.MODID, version = RefStrings.VERSION, dependencies = "after:hbm")
 public class Elev {
 	
 	public static Block lift_block;
+	
+	public static Item hbm_ingot_steel;
+	public static Item hbm_circuit;
+	public static ItemStack hbm_analog_circuit;
+	public static ItemStack hbm_microchip;
 	
 	public static void initBlock() {
 		lift_block = new LiftBlock(Material.rock).setBlockName("lift_block").setCreativeTab(CreativeTabs.tabBlock).setBlockTextureName(RefStrings.MODID + ":lift").setHardness(1.0f);
@@ -31,7 +38,32 @@ public class Elev {
 	}
 	
 	public static void registerRecipe() {
-		GameRegistry.addRecipe(new ItemStack(Elev.lift_block, 2), new Object[] {"IGI", "GDG", "IGI", 'I', Items.iron_ingot, 'G', Items.gold_ingot, 'D', Items.diamond});
+		if (Loader.isModLoaded("hbm") && hbm_ingot_steel != null && hbm_circuit != null && hbm_analog_circuit != null && hbm_microchip != null) {
+			GameRegistry.addRecipe(new ItemStack(Elev.lift_block, 2), new Object[] {"ISI", "GDG", "ISI", 'I', Items.iron_ingot, 'G', hbm_analog_circuit, 'D', hbm_microchip, 'S', hbm_ingot_steel});
+		} else {			
+			GameRegistry.addRecipe(new ItemStack(Elev.lift_block, 2), new Object[] {"IGI", "GDG", "IGI", 'I', Items.iron_ingot, 'G', Items.gold_ingot, 'D', Items.diamond});
+		}
+	}
+	
+	public static ItemStack getHbmCircuit(String name) {
+		if (hbm_circuit != null) {			
+			for (int i = 0; i < 20; i++) {
+				ItemStack stack = new ItemStack(hbm_circuit, 1, i);
+				if (stack != null && stack.getUnlocalizedName().contains(name)) {
+					return stack;
+				}
+			}
+		}
+		return null;
+	}
+	
+	public static void getHbmItems() {
+		System.out.println("HBM Detected");
+		hbm_ingot_steel = GameRegistry.findItem("hbm", "item.ingot_steel");
+		hbm_circuit = GameRegistry.findItem("hbm", "item.circuit");
+		
+		hbm_analog_circuit = getHbmCircuit("circuit.analog");
+		hbm_microchip = getHbmCircuit("circuit.chip");
 	}
 	
 	@EventHandler
@@ -49,6 +81,9 @@ public class Elev {
 	
 	@EventHandler
 	public void postInit(FMLPostInitializationEvent event) {
+		if (Loader.isModLoaded("hbm")) {			
+			getHbmItems();
+		}
 		registerRecipe();
 	}
 }
